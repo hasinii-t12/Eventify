@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify - Organized Effortlessly</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+</head>
+<body class="page-landing">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand">Eventify<span class="nav-tagline">Plan your days, your way &mdash; effortlessly.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-btn active" data-target="home">Home</a></li>
+                <li><a href="#dashboard" class="nav-btn" data-target="dashboard">Dashboard</a></li>
+                <li><a href="#calendar" class="nav-btn" data-target="calendar">Calendar</a></li>
+                <li><a href="#add-event" class="nav-btn" data-target="add-event">Add Event</a></li>
+                <li><a href="#about" class="nav-btn" data-target="about">About</a></li>
+            </ul>
+            <button id="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main id="spa-container" class="spa-container">
+        <!-- SECTION: HOME -->
+        <section id="home" class="spa-section hero-section">
+            <div class="hero-content reveal-hidden">
+                <h1 class="hero-title">Never Miss a Moment</h1>
+                <p class="hero-subtitle reveal-hidden">
+                    The smart, simple, and elegant way to track all your upcoming events.
+                </p>
+                <a href="#dashboard" class="btn-primary hero-btn reveal-hidden" style="display:inline-block">Get Started</a>
+            </div>
+            <button class="nav-arrow nav-arrow-right" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})" aria-label="Scroll right">&gt;</button>
+        </section>
+
+        <!-- SECTION: DASHBOARD -->
+        <section id="dashboard" class="spa-section center-col">
+            <button class="nav-arrow nav-arrow-left" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" aria-label="Scroll left">&lt;</button>
+            <div class="card-box reveal-hidden" style="width: 100%; max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                <div class="events-header">
+                    <h2 id="events-list-title">Upcoming Events</h2>
+                    <a href="#add-event" class="btn-primary btn-sm" style="width: auto; padding: 0.5rem 1rem;">+ Add New</a>
+                </div>
+                <div id="events-container" class="events-list">
+                    <!-- Event Cards Rendered Dynamically Here -->
+                </div>
+                <div id="no-events-message" class="no-events hidden">
+                    <p>No upcoming events right now. <a href="#add-event" style="color: var(--primary-color);">Add some!</a></p>
+                </div>
+            </div>
+            <button class="nav-arrow nav-arrow-right" onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})" aria-label="Scroll right">&gt;</button>
+        </section>
+
+        <!-- SECTION: CALENDAR -->
+        <section id="calendar" class="spa-section center-col">
+            <button class="nav-arrow nav-arrow-left" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})" aria-label="Scroll left">&lt;</button>
+            <div class="calendar-section card-box reveal-hidden" style="width: 100%; max-width: 800px;">
+                <div class="calendar-header">
+                    <button id="prev-month" class="icon-btn">&lt;</button>
+                    <h2 id="current-month-year">Month Year</h2>
+                    <button id="next-month" class="icon-btn">&gt;</button>
+                </div>
+                <div style="text-align: right; margin-top: -10px; margin-bottom: 10px;">
+                    <button id="clear-filter" class="btn-text hidden">Show All Events</button>
+                </div>
+                <div class="calendar-days-header">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div id="calendar-body" class="calendar-grid">
+                    <!-- Javascript injects cells here -->
+                </div>
+            </div>
+            <button class="nav-arrow nav-arrow-right" onclick="document.getElementById('add-event').scrollIntoView({behavior:'smooth'})" aria-label="Scroll right">&gt;</button>
+        </section>
+
+        <!-- SECTION: ADD EVENT -->
+        <section id="add-event" class="spa-section center-col">
+            <button class="nav-arrow nav-arrow-left" onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})" aria-label="Scroll left">&lt;</button>
+            <div class="card-box form-box reveal-hidden">
+                <header class="form-header">
+                    <h1>Create New Event</h1>
+                    <p>Fill in the details below to add an event.</p>
+                </header>
+                <form id="add-event-form">
+                    <div class="form-group reveal-hidden">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" required placeholder="E.g., Design Sync">
+                    </div>
+                    <div class="form-group reveal-hidden">
+                        <label for="event-date">Date</label>
+                        <input type="date" id="event-date" required>
+                    </div>
+                    <div class="form-group reveal-hidden">
+                        <label for="event-desc">Description (Optional)</label>
+                        <textarea id="event-desc" rows="3" placeholder="Additional details..."></textarea>
+                    </div>
+                    <div class="form-group reveal-hidden">
+                        <label>Highlight Color</label>
+                        <div class="color-picker" id="color-selector">
+                            <label class="color-option">
+                                <input type="radio" name="event-color" value="#f87171" checked>
+                                <span class="color-swatch" style="background-color: #f87171;" title="Soft Red"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="event-color" value="#fb923c">
+                                <span class="color-swatch" style="background-color: #fb923c;" title="Warm Orange"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="event-color" value="#34d399">
+                                <span class="color-swatch" style="background-color: #34d399;" title="Muted Green"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="event-color" value="#60a5fa">
+                                <span class="color-swatch" style="background-color: #60a5fa;" title="Pastel Blue"></span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="event-color" value="#a78bfa">
+                                <span class="color-swatch" style="background-color: #a78bfa;" title="Soft Purple"></span>
+                            </label>
+                            <div style="width: 1px; height: 32px; background: var(--border-color); margin: 0 4px;"></div>
+                            <label class="color-option" style="display: flex; align-items: center; justify-content: center;" title="Custom Color">
+                                <input type="radio" name="event-color" id="custom-color-radio" value="custom">
+                                <div class="custom-color-ring">
+                                    <input type="color" id="custom-color-picker" class="custom-picker-input" value="#ec4899">
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary reveal-hidden" style="margin-top: 2rem;">Add Event</button>
+                    <!-- Form success notification area -->
+                    <div id="form-success" class="hidden" style="text-align: center; color: var(--palette-green); margin-top: 1rem; font-weight: 500;">Event Added!</div>
+                </form>
+            </div>
+            <button class="nav-arrow nav-arrow-right" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" aria-label="Scroll right">&gt;</button>
+        </section>
+
+        <!-- SECTION: ABOUT -->
+        <section id="about" class="spa-section center-col">
+            <button class="nav-arrow nav-arrow-left" onclick="document.getElementById('add-event').scrollIntoView({behavior:'smooth'})" aria-label="Scroll left">&lt;</button>
+            <div class="card-box text-content reveal-hidden">
+                <h1>About Eventify</h1>
+                <p>Welcome to Eventify, a modern, minimalist horizontal-scrolling single-page application designed to help you organize your life with ease.</p>
+                <h3 class="reveal-hidden">Features</h3>
+                <ul class="reveal-hidden">
+                    <li><strong>Dashboard:</strong> View your upcoming events sorted by nearest date.</li>
+                    <li><strong>Calendar:</strong> Visually identify busy days on a beautifully designed grid.</li>
+                    <li><strong>Color Coding:</strong> Complete custom color control linked perfectly to light/dark themes.</li>
+                    <li><strong>Seamless Flow:</strong> Swipe left/right on trackpads or mobile phones for frictionless navigation between spaces!</li>
+                </ul>
+                <div style="margin-top: 2rem;" class="reveal-hidden">
+                    <a href="#home" class="btn-primary" style="text-decoration: none; display: inline-block;">Return Home</a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

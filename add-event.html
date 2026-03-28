@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify - Add Event</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+</head>
+<body class="page-add-event">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Eventify<span class="nav-tagline">Plan your days, your way &mdash; effortlessly.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="calendar.html">Calendar</a></li>
+                <li><a href="add-event.html" class="active">Add Event</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button id="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle Dark Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container center-col">
+        <section class="card-box form-box reveal-hidden">
+            <header class="form-header">
+                <h1>Create New Event</h1>
+                <p>Fill in the details below to add an event to your calendar.</p>
+            </header>
+
+            <form id="add-event-form">
+                <div class="form-group reveal-hidden">
+                    <label for="event-title">Event Title</label>
+                    <input type="text" id="event-title" required placeholder="E.g., Design Sync">
+                </div>
+                <div class="form-group reveal-hidden">
+                    <label for="event-date">Date</label>
+                    <input type="date" id="event-date" required>
+                </div>
+                <div class="form-group reveal-hidden">
+                    <label for="event-desc">Description (Optional)</label>
+                    <textarea id="event-desc" rows="3" placeholder="Additional details..."></textarea>
+                </div>
+                <div class="form-group reveal-hidden">
+                    <label>Highlight Color</label>
+                    <div class="color-picker" id="color-selector">
+                        <label class="color-option">
+                            <input type="radio" name="event-color" value="#f87171" checked>
+                            <span class="color-swatch" style="background-color: #f87171;" title="Soft Red"></span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="event-color" value="#fb923c">
+                            <span class="color-swatch" style="background-color: #fb923c;" title="Warm Orange"></span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="event-color" value="#34d399">
+                            <span class="color-swatch" style="background-color: #34d399;" title="Muted Green"></span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="event-color" value="#60a5fa">
+                            <span class="color-swatch" style="background-color: #60a5fa;" title="Pastel Blue"></span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="event-color" value="#a78bfa">
+                            <span class="color-swatch" style="background-color: #a78bfa;" title="Soft Purple"></span>
+                        </label>
+                        <div style="width: 1px; height: 32px; background: var(--border-color); margin: 0 4px;"></div>
+                        <label class="color-option" style="display: flex; align-items: center; justify-content: center;" title="Custom Color">
+                            <input type="radio" name="event-color" id="custom-color-radio" value="custom">
+                            <div class="custom-color-ring">
+                                <input type="color" id="custom-color-picker" class="custom-picker-input" value="#ec4899">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary reveal-hidden" style="margin-top: 2rem;">Add Event</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
